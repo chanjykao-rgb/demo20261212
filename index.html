@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16130f">
+<title>鼓山吃什麼｜十間口袋名單</title>
+<meta name="description" content="高雄鼓山區十間餐廳口袋名單：評分、地址、一鍵導航。">
+<style>
+  :root{
+    --ink:#16130f;
+    --paper:#f4ede1;
+    --paper-2:#ebe2d2;
+    --line:#d8ccb7;
+    --red:#c8402b;
+    --gold:#b8892e;
+    --muted:#7b6f5f;
+    --serif:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.55;
+    /* subtle paper grain */
+    background-image:
+      radial-gradient(rgba(22,19,15,.035) 1px, transparent 1px),
+      radial-gradient(rgba(22,19,15,.025) 1px, transparent 1px);
+    background-size:3px 3px, 7px 7px;
+    background-position:0 0, 1px 2px;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px}
+
+  /* ---------- Masthead ---------- */
+  header{
+    background:var(--ink);
+    color:var(--paper);
+    padding:calc(28px + env(safe-area-inset-top)) 0 26px;
+    position:relative;overflow:hidden;
+  }
+  header::after{ /* faint harbor waves */
+    content:"";position:absolute;left:0;right:0;bottom:0;height:46px;
+    background:
+      repeating-radial-gradient(circle at 50% 120%, transparent 0 10px, rgba(244,237,225,.06) 10px 11px);
+    pointer-events:none;
+  }
+  .kicker{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:11px;letter-spacing:.28em;color:#bfb3a0;
+    border-bottom:1px solid rgba(244,237,225,.18);padding-bottom:10px;
+  }
+  .kicker b{color:var(--gold);font-weight:600}
+  h1{
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:clamp(44px,13vw,84px);
+    line-height:1;letter-spacing:.04em;
+    margin:18px 0 8px;
+  }
+  h1 em{font-style:normal;color:var(--red)}
+  .lede{font-size:14px;color:#d9cfbf;max-width:30em}
+  .stamp{
+    position:absolute;right:16px;top:calc(56px + env(safe-area-inset-top));
+    width:74px;height:74px;border:2px solid var(--red);border-radius:50%;
+    color:var(--red);display:grid;place-items:center;text-align:center;
+    font-family:var(--serif);font-weight:700;font-size:12px;line-height:1.2;
+    transform:rotate(-14deg);opacity:.9;
+  }
+  .stamp span{display:block;font-size:22px}
+
+  /* ---------- Controls ---------- */
+  .bar{
+    position:sticky;top:0;z-index:5;
+    background:rgba(244,237,225,.92);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar .wrap{display:flex;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px}
+  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;border:1px solid var(--ink);background:transparent;color:var(--ink);
+    font:600 13px var(--sans);padding:6px 12px;border-radius:999px;cursor:pointer;
+  }
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .sort{
+    flex:none;border:none;background:none;font:600 13px var(--sans);color:var(--red);
+    cursor:pointer;padding:6px 2px;
+  }
+
+  /* ---------- List ---------- */
+  main{padding:8px 0 30px}
+  .card{
+    display:grid;grid-template-columns:54px 1fr;gap:4px 14px;
+    padding:22px 0;border-bottom:1px dashed var(--line);
+    animation:rise .5s both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .no{
+    font-family:var(--serif);font-weight:900;font-size:40px;line-height:.9;
+    color:transparent;-webkit-text-stroke:1.2px var(--ink);
+  }
+  .card.hit .no{color:var(--red);-webkit-text-stroke:0}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .name{font-family:var(--serif);font-weight:900;font-size:21px;line-height:1.25}
+  .tag{
+    display:inline-block;margin-top:5px;font-size:11px;letter-spacing:.12em;
+    color:var(--muted);border:1px solid var(--line);padding:1px 7px;border-radius:3px;
+  }
+  .score{text-align:right;flex:none}
+  .score .num{font-family:var(--serif);font-weight:900;font-size:28px;line-height:1}
+  .score .num small{font-size:12px;color:var(--muted);font-weight:600}
+  .meter{width:64px;height:4px;background:var(--paper-2);margin:6px 0 0 auto;border-radius:2px;overflow:hidden}
+  .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red))}
+  .badge{
+    font:700 11px var(--sans);color:var(--paper);background:var(--red);
+    padding:4px 8px;border-radius:3px;letter-spacing:.08em;display:inline-block;
+  }
+  .note{grid-column:2;font-size:14px;color:#3d362d;margin-top:6px}
+  .addr{
+    grid-column:2;display:flex;gap:6px;align-items:flex-start;
+    font-size:13px;color:var(--muted);margin-top:8px;
+  }
+  .addr svg{flex:none;margin-top:3px}
+  .actions{grid-column:2;display:flex;gap:8px;margin-top:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    font:700 14px var(--sans);padding:10px 16px;border-radius:6px;
+    border:1.5px solid var(--ink);color:var(--ink);background:transparent;
+    -webkit-tap-highlight-color:transparent;transition:transform .12s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.go{background:var(--ink);color:var(--paper);flex:1;justify-content:center}
+  .btn.go:hover{background:var(--red);border-color:var(--red)}
+
+  /* ---------- Random picker ---------- */
+  .dice{
+    position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;
+    width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--red);color:var(--paper);
+    font:900 13px/1.15 var(--serif);
+    box-shadow:0 8px 22px rgba(200,64,43,.35), inset 0 0 0 3px rgba(244,237,225,.25);
+  }
+  .dice:active{transform:scale(.94)}
+
+  footer{
+    border-top:3px double var(--ink);
+    padding:18px 0 90px;font-size:12px;color:var(--muted);
+  }
+  footer p+p{margin-top:6px}
+
+  @media (prefers-reduced-motion:reduce){.card{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker"><span>KAOHSIUNG · GUSHAN</span><b>No.01–10</b></div>
+    <h1>鼓山<br><em>吃什麼</em></h1>
+    <p class="lede">美術館、瑞豐、凹子底一帶的十間口袋名單。按「導航」就會打開手機地圖帶你過去。</p>
+  </div>
+  <div class="stamp"><div><span>十</span>間精選</div></div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+    <button class="sort" id="sort">評分排序 ↓</button>
+  </div>
+</div>
+
+<main class="wrap" id="list"></main>
+
+<button class="dice" id="dice" aria-label="隨機幫我選一間">幫我<br>選！</button>
+
+<footer class="wrap">
+  <p>資料整理於 2026 年 12 月，評分取自公開網路資料（Google 評價、高雄旅遊網），實際分數與營業時間請以 Google 地圖與店家公告為準。</p>
+  <p>弘記肉燥飯舖未取得可靠評分，以「米其林必比登推介」標示。</p>
+</footer>
+
+<script>
+const DATA = [
+  { name:"龍鶴家 LONG HO JIA", type:"台菜", rating:4.9,
+    note:"新台式復古熱炒，鳳梨盤上桌的咕咾肉是招牌，晚上才開。",
+    addr:"高雄市鼓山區青海路277號", tel:"075527775" },
+  { name:"唐諾廚房 Donald's Kitchen", type:"西式", rating:4.8,
+    note:"手工披薩與蟹肉明太子義大利麵，巨蛋站 2 號出口步行可到。",
+    addr:"高雄市鼓山區文信路198號", tel:"" },
+  { name:"碳佐麻里 高雄美術館店", type:"燒肉", rating:4.6,
+    note:"專人代烤的燒肉名店，營業到半夜，適合聚餐。",
+    addr:"高雄市鼓山區美術東四路562號", tel:"075526555" },
+  { name:"Green 餐廳", type:"西式", rating:4.6,
+    note:"平價西餐，內用、外帶、外送都可以。",
+    addr:"高雄市鼓山區富農路308號", tel:"075868228" },
+  { name:"Hello 日式無菜單創意料理", type:"日式", rating:4.6,
+    note:"瑞豐夜市旁的無菜單日料，週四公休。",
+    addr:"高雄市鼓山區瑞豐街99號", tel:"075550006" },
+  { name:"和牛賀", type:"燒肉", rating:4.5,
+    note:"和牛燒肉，午晚兩段營業，建議先訂位。",
+    addr:"高雄市鼓山區美術北一街86號", tel:"075553456" },
+  { name:"韓八韓日烤肉鍋物", type:"燒肉", rating:4.5,
+    note:"韓式烤肉加鍋物，營業到凌晨，宵夜好選擇。",
+    addr:"高雄市鼓山區明誠三路1號", tel:"075868351" },
+  { name:"貳哥食堂", type:"台菜", rating:4.4,
+    note:"米其林指南推薦的台式私房菜，必點化骨醬燒秋刀魚，週一休。",
+    addr:"高雄市鼓山區青海路145號", tel:"075541123" },
+  { name:"弘記肉燥飯舖 美術館青海店", type:"台菜", rating:null, badge:"米其林必比登",
+    note:"連續多年必比登的肉燥飯，加一顆半熟蛋是標準吃法。",
+    addr:"高雄市鼓山區青海路203號", tel:"075527979" },
+  { name:"握咖啡", type:"咖啡輕食", rating:4.6,
+    note:"西子灣、哈瑪星一帶的平價咖啡店，吃飽後散步去喝一杯剛好。",
+    addr:"高雄市鼓山區濱海二路5號", tel:"075337377" }
+];
+
+const pin = '<svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M6 13s5-4.3 5-8A5 5 0 0 0 1 5c0 3.7 5 8 5 8Z" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="5" r="1.7" fill="currentColor"/></svg>';
+const arrow = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 6.5 13 1 7.5 13 6 8 1 6.5Z" fill="currentColor"/></svg>';
+
+const navUrl = r =>
+  "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" +
+  encodeURIComponent(r.name.split(" ")[0] + " " + r.addr);
+
+let filter = "全部", sortByScore = false;
+const types = ["全部", ...new Set(DATA.map(d => d.type))];
+
+function renderChips(){
+  chips.innerHTML = types.map(t =>
+    `<button class="chip" aria-pressed="${t===filter}" data-t="${t}">${t}</button>`).join("");
+  chips.querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = b.dataset.t; renderChips(); render(); });
+}
+
+function render(hitName){
+  let rows = DATA.map((d,i) => ({...d, idx:i+1}))
+                 .filter(d => filter==="全部" || d.type===filter);
+  if (sortByScore) rows.sort((a,b) => (b.rating||0) - (a.rating||0));
+  list.innerHTML = rows.map((r,k) => `
+    <article class="card${r.name===hitName?' hit':''}" style="animation-delay:${k*45}ms" id="r${r.idx}">
+      <div class="no">${String(r.idx).padStart(2,"0")}</div>
+      <div class="top">
+        <div><h2 class="name">${r.name}</h2><span class="tag">${r.type}</span></div>
+        <div class="score">${
+          r.rating
+            ? `<div class="num">${r.rating.toFixed(1)}<small> /5</small></div><div class="meter"><i style="width:${r.rating/5*100}%"></i></div>`
+            : `<span class="badge">${r.badge}</span>`
+        }</div>
+      </div>
+      <p class="note">${r.note}</p>
+      <div class="addr">${pin}<span>${r.addr}</span></div>
+      <div class="actions">
+        <a class="btn go" href="${navUrl(r)}" target="_blank" rel="noopener">${arrow} 導航過去</a>
+        ${r.tel ? `<a class="btn" href="tel:${r.tel}">打電話</a>` : ""}
+      </div>
+    </article>`).join("");
+}
+
+sort.onclick = () => {
+  sortByScore = !sortByScore;
+  sort.textContent = sortByScore ? "原始順序 ↺" : "評分排序 ↓";
+  render();
+};
+
+dice.onclick = () => {
+  filter = "全部"; renderChips();
+  const pick = DATA[Math.floor(Math.random()*DATA.length)];
+  render(pick.name);
+  const el = [...document.querySelectorAll(".card")].find(c => c.classList.contains("hit"));
+  el && el.scrollIntoView({behavior:"smooth", block:"center"});
+};
+
+renderChips(); render();
+</script>
+</body>
+</html>
